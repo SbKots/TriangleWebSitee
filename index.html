@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Определение типа треугольника</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-bg"></div>
+  <main class="container">
+    <section class="hero card glass">
+      <div class="hero-text">
+        
+        <h1>Определение типа треугольника</h1>
+        <p>
+          Введите три целых числа — длины сторон треугольника. Приложение проверит
+          корректность ввода, применит теорему о сторонах треугольника и определит,
+          является ли треугольник равносторонним, равнобедренным или разносторонним.
+        </p>
+      </div>
+      <div class="hero-shape" aria-hidden="true">
+        <div class="triangle-art"></div>
+      </div>
+    </section>
+
+    <section class="workspace grid">
+      <div class="card form-card">
+        <h2>Проверка сторон</h2>
+        <form id="triangleForm" novalidate>
+          <div class="field-group">
+            <label for="sideA">Сторона A</label>
+            <input id="sideA" name="sideA" type="text" inputmode="numeric" placeholder="Например, 5" />
+          </div>
+
+          <div class="field-group">
+            <label for="sideB">Сторона B</label>
+            <input id="sideB" name="sideB" type="text" inputmode="numeric" placeholder="Например, 5" />
+          </div>
+
+          <div class="field-group">
+            <label for="sideC">Сторона C</label>
+            <input id="sideC" name="sideC" type="text" inputmode="numeric" placeholder="Например, 8" />
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn primary">Определить тип</button>
+            <button type="button" id="clearBtn" class="btn secondary">Очистить</button>
+          </div>
+        </form>
+
+        <div id="message" class="message" aria-live="polite"></div>
+      </div>
+
+      <div class="card info-card">
+        <h2>Требования к защите ввода</h2>
+        <ul class="feature-list">
+          <li>Только целые числа.</li>
+          <li>Нельзя вводить ноль.</li>
+          <li>Нельзя вводить отрицательные значения.</li>
+          <li>Нельзя вводить символы, буквы и знаки вместо числа.</li>
+          <li>Проверяется существование треугольника по сумме сторон.</li>
+        </ul>
+
+        <div class="examples">
+          <h3>Быстрые примеры</h3>
+          <div class="example-buttons">
+            <button class="chip" data-example="3,3,3">3, 3, 3</button>
+            <button class="chip" data-example="5,5,8">5, 5, 8</button>
+            <button class="chip" data-example="4,5,6">4, 5, 6</button>
+            <button class="chip" data-example="1,2,8">1, 2, 8</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card result-card" id="resultCard">
+      <h2>Результат</h2>
+      <div id="resultEmpty" class="result-empty">
+        Здесь появится результат проверки после ввода сторон.
+      </div>
+      <div id="resultContent" class="result-content hidden">
+        <div class="result-icon" id="resultIcon"></div>
+        <div>
+          <p class="result-label">Определённый тип:</p>
+          <h3 id="resultTitle"></h3>
+          <p id="resultDescription" class="result-description"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Лабораторная работа: веб-приложение с клиентской логикой на JavaScript</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
